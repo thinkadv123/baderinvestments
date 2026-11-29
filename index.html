@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bader Investment &amp; Media</title>
+<title>Bader Commercial Investment</title>
 <meta name="description" content="Bader Investment & Media — a Jeddah-based boutique of high-end media production: documentary & cinema, helicopter & drone filming, stereo 3D, photography, branding and design. 25+ years across KSA, Egypt and Dubai.">
 <meta name="theme-color" content="#0c1f1a">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/haram-aerial.webp">
+<meta property="og:image" content="https://www.baderinvestment.com/assets/haram-aerial.webp">
 <link rel="canonical" href="https://www.baderinvestment.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +53,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing
 .nav.scrolled{background:rgba(12,31,26,.92);backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--sand)}
-.brand svg{width:38px;height:38px}
+.brand .logo{height:58px;width:auto;transition:height .5s var(--ease)}
+.nav.scrolled .brand .logo{height:44px}
+footer .brand .logo{height:104px}
 .brand b{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:.06em;display:block;line-height:1}
 .brand small{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-2)}
 .links{display:flex;gap:30px;align-items:center}
@@ -68,6 +74,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing
 
 /* ===== Hero ===== */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 30%,var(--emerald) 0%,var(--ink) 65%);color:var(--sand);display:grid;place-items:center;overflow:hidden;padding:120px 0 90px}
+.hero-bg{position:absolute;inset:0;background:url(assets/haram-aerial.webp) center/cover no-repeat;animation:kb 28s ease-in-out infinite alternate;opacity:0;animation:kb 28s ease-in-out infinite alternate,fade 2s var(--ease) forwards}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(28,74,63,.72) 0%,rgba(12,31,26,.93) 70%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-1.5%)}}
+@keyframes fade{to{opacity:1}}
 .hero .pattern{opacity:.1;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 70%);animation:drift 60s linear infinite}
 @keyframes drift{to{background-position:80px 160px}}
 .arch{position:absolute;left:50%;top:50%;width:min(560px,86vw);aspect-ratio:3/4;transform:translate(-50%,-52%);pointer-events:none}
@@ -77,7 +87,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing
 .hero-inner{position:relative;text-align:center;max-width:820px;padding-inline:16px}
 .hero .ar-mark{font-family:var(--arabic);font-size:clamp(3.4rem,9vw,6rem);color:var(--gold);line-height:1;opacity:0;animation:rise 1.4s var(--ease) .5s forwards}
 .hero h1{font-size:clamp(2.5rem,6.4vw,5.2rem);margin:.25em 0 .2em;opacity:0;animation:rise 1.4s var(--ease) .8s forwards}
-.hero h1 em{font-style:italic;color:var(--gold-2)}
+.hero h1 em{font-style:italic;color:var(--gold-2);white-space:nowrap}
 .hero p{max-width:600px;margin:0 auto;color:rgba(246,240,228,.72);font-size:1.05rem;opacity:0;animation:rise 1.4s var(--ease) 1.05s forwards}
 .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px;opacity:0;animation:rise 1.4s var(--ease) 1.3s forwards}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -107,11 +117,14 @@ section{position:relative}
 .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
 .about-art{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;background:linear-gradient(160deg,var(--emerald),var(--ink));overflow:hidden;box-shadow:0 30px 60px -30px rgba(12,31,26,.55)}
 .about-art .pattern{opacity:.22}
+.about-art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;transition:transform 1.6s var(--ease)}
+.about-art:hover .ph{transform:scale(1.05)}
+.about-art .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,26,.7) 0%,rgba(12,31,26,.15) 38%,rgba(12,31,26,.25) 55%,rgba(12,31,26,.92) 100%)}
 .about-art::after{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:999px 999px 0 0}
 .about-art .quote{position:absolute;inset:auto 34px 40px;color:var(--sand);text-align:center}
 .about-art .quote span{font-family:var(--arabic);font-size:2.6rem;color:var(--gold);display:block;line-height:1.2}
 .about-art .quote em{font-family:var(--serif);font-size:1.3rem}
-.about-art .big{position:absolute;top:22%;left:0;right:0;text-align:center;font-family:var(--serif);color:var(--gold-2);font-size:clamp(5rem,12vw,8.5rem);line-height:1}
+.about-art .big{position:absolute;top:13%;left:0;right:0;text-align:center;font-family:var(--serif);color:var(--gold-2);font-size:clamp(5rem,12vw,8.5rem);line-height:1}
 .about-art .big small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,240,228,.7)}
 .about-copy p{margin-bottom:1.1em;color:#3d443f}
 .about-copy .lead{font-family:var(--serif);font-size:1.45rem;line-height:1.45;color:var(--ink)}
@@ -195,7 +208,7 @@ section{position:relative}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* Brochure CTA */
-.cta{background:var(--emerald);color:var(--sand);overflow:hidden}
+.cta{background:linear-gradient(90deg,rgba(12,31,26,.94) 0%,rgba(28,74,63,.82) 55%,rgba(12,31,26,.55) 100%),url(assets/jeddah-fountain.webp) center/cover no-repeat;color:var(--sand);overflow:hidden}
 .cta .pattern{opacity:.12}
 .cta-inner{position:relative;display:grid;grid-template-columns:1.3fr auto;gap:40px;align-items:center}
 .cta h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.35em 0 .3em}
@@ -203,7 +216,7 @@ section{position:relative}
 .book{width:190px;aspect-ratio:3/4;position:relative;background:linear-gradient(140deg,var(--ink),var(--ink-2));border:1px solid var(--gold);box-shadow:18px 22px 0 -8px rgba(0,0,0,.25);display:grid;place-items:center;transform:rotate(-4deg);transition:transform .7s var(--ease)}
 .book:hover{transform:rotate(0) translateY(-6px)}
 .book::before{content:"";position:absolute;inset:10px;border:1px solid var(--line)}
-.book .ar{font-size:3rem;color:var(--gold);line-height:1;text-align:center}
+.book .ar{font-size:2rem;color:var(--gold);line-height:1;text-align:center;position:relative}
 .book .ar small{display:block;font-family:var(--sans);direction:ltr;font-size:.6rem;letter-spacing:.3em;color:var(--gold-2);margin-top:10px}
 
 /* Contact / footer */
@@ -280,9 +293,8 @@ footer a:hover{color:var(--gold-2)}
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="Bader Investment & Media home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#c8a45d" stroke-width="1.1"><rect x="8" y="8" width="24" height="24"/><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)"/><path d="M24 14a7 7 0 1 0 0 12 6 6 0 1 1 0-12z" fill="#c8a45d" stroke="none"/></g></svg>
-      <span><b>BADER</b><small>Investment &amp; Media</small></span>
+    <a href="#top" class="brand" aria-label="Bader Commercial Investment home">
+      <img class="logo" src="assets/logo.webp" alt="Bader Commercial Investment" width="537" height="327">
     </a>
     <nav class="links" id="links">
       <a href="#about">About</a>
@@ -299,13 +311,14 @@ footer a:hover{color:var(--gold-2)}
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="pattern"></div>
   <svg class="arch" viewBox="0 0 300 400" aria-hidden="true">
     <path d="M20 400V170C20 90 80 30 150 10C220 30 280 90 280 170V400"/>
     <path class="b" d="M40 400V178C40 106 92 52 150 34C208 52 260 106 260 178V400"/>
   </svg>
   <div class="hero-inner">
-    <div class="ar-mark" lang="ar">بادر</div>
+    <img src="assets/mark.png" alt="" width="240" height="118" class="ar-mark" style="width:clamp(110px,14vw,150px);height:auto;margin:0 auto 6px"><div class="ar-mark" lang="ar" style="font-size:clamp(2rem,4.5vw,2.8rem)">بادر</div>
     <h1>A Boutique of <em>High-End</em> Media Production</h1>
     <p>Documentary &amp; cinema, helicopter and drone filming, stereo 3D, photography and design. We've been working from Jeddah for more than 25 years.</p>
     <div class="ctas">
@@ -321,6 +334,8 @@ footer a:hover{color:var(--gold-2)}
   <div class="pattern light"></div>
   <div class="wrap about-grid">
     <div class="about-art rv">
+      <img class="ph" src="assets/prophets-mosque-camera.webp" alt="Cinema camera filming the Prophet's Mosque in Madina" loading="lazy" width="1200" height="900">
+      <div class="shade"></div>
       <div class="pattern"></div>
       <div class="big">25<sup style="font-size:.45em">+</sup><small>Years of mastery</small></div>
       <div class="quote"><span lang="ar">الإتقان</span><em>Quality with no compromise</em></div>
@@ -489,7 +504,7 @@ footer a:hover{color:var(--gold-2)}
       </div>
     </div>
     <a class="book rv d2" href="https://drive.google.com/file/d/1zgv65eHiWxJCRnXGvTx3tPCZf20MyZ9b/view?usp=share_link" target="_blank" rel="noopener" aria-label="Open brochure">
-      <div class="ar" lang="ar">بادر<small>BROCHURE</small></div>
+      <div class="ar" lang="ar"><img src="assets/logo.webp" alt="" width="537" height="327" loading="lazy" style="width:140px;height:auto;margin:0 auto 6px">بادر<small>BROCHURE</small></div>
     </a>
   </div>
 </section>
@@ -539,7 +554,7 @@ footer a:hover{color:var(--gold-2)}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="#top" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#c8a45d" stroke-width="1.1"><rect x="8" y="8" width="24" height="24"/><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)"/><path d="M24 14a7 7 0 1 0 0 12 6 6 0 1 1 0-12z" fill="#c8a45d" stroke="none"/></g></svg><span><b>BADER</b><small>Investment &amp; Media</small></span></a>
+        <a href="#top" class="brand"><img class="logo" src="assets/logo.webp" alt="Bader Commercial Investment" width="537" height="327" loading="lazy"></a>
         <p class="motto">We are a "Boutique" of media productions.</p>
         <p style="font-size:.92rem;max-width:380px"><a href="https://www.google.com/maps/search/?api=1&query=Al+Taher+Tower+Al+Rawdah+Jeddah" target="_blank" rel="noopener">Jeddah Branch: Al Taher Tower, Al Rawdah District, Jeddah, Kingdom of Saudi Arabia.</a><br> Working across KSA, Egypt and the UAE, and in Europe for selected projects.</p>
       </div>
@@ -552,7 +567,7 @@ footer a:hover{color:var(--gold-2)}
         <ul><li><a href="tel:+966533533000" dir="ltr">+966 53 353 3000</a></li><li><a href="mailto:info@baderinvestment.com">info@baderinvestment.com</a></li><li><a href="https://www.baderinvestment.com">www.baderinvestment.com</a></li><li><a href="https://www.Smash-cut.com" target="_blank" rel="noopener">Smash-Cut · London</a></li><li><a href="https://www.Roaya.com" target="_blank" rel="noopener">Roaya · Cairo</a></li><li><a href="https://drive.google.com/file/d/1zgv65eHiWxJCRnXGvTx3tPCZf20MyZ9b/view?usp=share_link" target="_blank" rel="noopener">Download Brochure</a></li></ul>
       </div>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> Bader Investment &amp; Media. All rights reserved.</span><span class="ar" lang="ar">شركة بادر للاستثمار التجاري</span></div>
+    <div class="copy"><span>© <span id="yr"></span> Bader Commercial Investment. All rights reserved.</span><span class="ar" lang="ar">شركة بادر للاستثمار التجاري</span></div>
   </div>
 </footer>
 
